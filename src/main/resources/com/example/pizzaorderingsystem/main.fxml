@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pizzaorderingsystem.MainController"
+            prefWidth="1366" prefHeight="800"
+            styleClass="app-bg">
+
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <!-- ================= TOP BAR (เทาเข้ม โปร) ================= -->
+    <top>
+        <HBox spacing="14" alignment="CENTER_LEFT" styleClass="topbar">
+            <padding><Insets top="10" right="18" bottom="10" left="18"/></padding>
+
+            <ImageView fitHeight="32" preserveRatio="true">
+                <!-- ใส่ไฟล์ logo.png ไว้ใน resources เดียวกันกับ FXML -->
+                <image><Image url="@logo.png"/></image>
+            </ImageView>
+
+            <Label text="MaLee PIZZA – POS" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="v658.12" styleClass="topbar-badge"/>
+        </HBox>
+    </top>
+
+    <!-- ================= LEFT CATEGORIES ================= -->
+    <left>
+        <VBox spacing="18" alignment="TOP_CENTER" styleClass="left-rail" prefWidth="260">
+            <padding><Insets top="26" right="16" bottom="26" left="16"/></padding>
+
+            <Label text="หมวดหมู่" styleClass="rail-title"/>
+
+            <!-- ปุ่มใหญ่ขึ้น ชัดขึ้น -->
+            <Button fx:id="btnCatPizza"
+                    onAction="#handleCategoryChange"
+                    text="🍕  พิซซ่า"
+                    styleClass="rail-btn"
+                    prefWidth="220" prefHeight="54" />
+
+            <Button fx:id="btnCatAppetizer"
+                    onAction="#handleCategoryChange"
+                    text="🍟  อาหารทานเล่น"
+                    styleClass="rail-btn"
+                    prefWidth="220" prefHeight="54" />
+
+            <Button fx:id="btnCatBeverage"
+                    onAction="#handleCategoryChange"
+                    text="🥤  เครื่องดื่ม"
+                    styleClass="rail-btn"
+                    prefWidth="220" prefHeight="54" />
+
+            <Separator prefWidth="220"/>
+            <VBox VBox.vgrow="ALWAYS"/>
+            <Label text="Touch ready" styleClass="rail-hint"/>
+        </VBox>
+    </left>
+
+    <!-- ================= CENTER: PRODUCT GRID ================= -->
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="22" right="20" bottom="20" left="20"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label fx:id="lblCurrentCategory" text="เมนู" styleClass="section-title"/>
+                <Label text="แตะการ์ดเพื่อเพิ่มลงตะกร้า" styleClass="section-sub"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <!-- FlowPane สำหรับสร้างปุ่มแบบการ์ดจาก Controller -->
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="menu-scroll" VBox.vgrow="ALWAYS">
+                <content>
+                    <FlowPane fx:id="flowProductMenu"
+                              hgap="20" vgap="20"
+                              prefWrapLength="880"
+                              styleClass="menu-flow"/>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <!-- ================= RIGHT: MEMBER / CART / SUMMARY ================= -->
+    <right>
+        <VBox spacing="16" alignment="TOP_CENTER" prefWidth="480" styleClass="right-stack">
+            <padding><Insets top="22" right="20" bottom="22" left="8"/></padding>
+
+            <!-- MEMBER -->
+            <VBox spacing="12" styleClass="card">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="👤 สมาชิก" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <!-- ประเภทการสั่ง -->
+                    <ToggleButton fx:id="btnDineInToggle"
+                                  text="ทานที่ร้าน"
+                                  selected="true"
+                                  onAction="#handleDineInChanged"
+                                  styleClass="toggle-pill"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <TextField fx:id="txtPhoneNumber" promptText="เบอร์โทรสมาชิก" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnCheckMember" text="ตรวจสอบ" onAction="#handleCheckMember" styleClass="btn info md"/>
+                </HBox>
+
+                <VBox spacing="2">
+                    <Label fx:id="lblMemberName"  text="ไม่ได้เป็นสมาชิก" styleClass="member-name"/>
+                    <Label fx:id="lblMemberExpiry" text=""               styleClass="member-expiry"/>
+                </VBox>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnRegisterMember" text="📝 สมัครสมาชิก" onAction="#handleRegisterMember" styleClass="btn success md"/>
+                    <Button fx:id="btnCtnMember"     text="🔁 ต่ออายุ"     onAction="#handleContinueMember" styleClass="btn info outline md"/>
+                </HBox>
+            </VBox>
+
+            <!-- CART -->
+            <VBox spacing="10" styleClass="card">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="🛒 ตะกร้าสินค้า" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnRemoveProduct" text="ลบรายการที่เลือก" onAction="#handleRemoveProduct" styleClass="btn danger outline sm"/>
+                </HBox>
+
+                <TableView fx:id="tblCart" prefHeight="280" styleClass="cart">
+                    <columns>
+                        <TableColumn fx:id="col_ProductName" text="สินค้า"     prefWidth="230"/>
+                        <TableColumn fx:id="col_Quantity"    text="จำนวน"     prefWidth="80"/>
+                        <TableColumn fx:id="col_Price"       text="ราคา (บาท)" prefWidth="120"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+
+            <!-- SUMMARY -->
+            <VBox spacing="12" styleClass="card soft">
+                <Label text="💰 สรุปยอดชำระ" styleClass="card-title"/>
+
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints halignment="RIGHT" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="ยอดรวม (ก่อนลด)" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="muted"/>
+                    <Label fx:id="lblSubtotal"  text="0.00 บาท" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="bold"/>
+
+                    <Label text="ส่วนลดสมาชิก / วันเกิด" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="accent"/>
+                    <Label fx:id="lblDiscount"  text="0.00 บาท"            GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="accent bold"/>
+
+                    <Separator GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+
+                    <Label text="ยอดสุทธิ" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="total-label"/>
+                    <Label fx:id="lblTotal" text="0.00 บาท" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="total-value"/>
+                </GridPane>
+
+                <Label fx:id="lblPromotion"
+                       text="🎁 โปรพุธ! รับพิซซ่าฟรี 1 ถาด"
+                       visible="false"
+                       styleClass="promo-banner"/>
+            </VBox>
+
+            <!-- ACTIONS -->
+            <HBox spacing="12" alignment="CENTER">
+                <Button fx:id="btnClear"   text="ล้างทั้งหมด" onAction="#handleClear"    styleClass="btn ghost md"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnPayment" text="💳 ชำระเงิน" onAction="#handlePayment" styleClass="btn pay xl"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

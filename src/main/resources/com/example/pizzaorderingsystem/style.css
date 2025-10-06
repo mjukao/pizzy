@@ -1,0 +1,106 @@
+/* พื้นหลังหน้า Splash — รูปต้องอยู่ใน package เดียวกับ css */
+.splash-background {
+    -fx-background-image: url("pizza_bg.png");
+    -fx-background-size: cover;          /* ให้เต็มจอ */
+    -fx-background-position: center;     /* จัดกลาง */
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: #000000;       /* เผื่อรูปไม่โหลด */
+}
+
+
+/* ===== TOP BAR ===== */
+.topbar { -fx-background-color: linear-gradient(to right, #263238, #37474F); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.20), 10, 0.15, 0, 2); }
+.topbar-title { -fx-text-fill: #ECEFF1; -fx-font-size: 18px; -fx-font-weight: 800; }
+.topbar-badge { -fx-background-color: rgba(236,239,241,0.18); -fx-text-fill: #ECEFF1; -fx-padding: 4 8; -fx-background-radius: 12; -fx-font-size: 11px; }
+
+/* ===== LEFT RAIL ===== */
+.left-rail { -fx-background-color: #263238; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 12, 0.25, 0, 0); }
+.rail-title { -fx-text-fill: #ECEFF1; -fx-font-size: 18px; -fx-font-weight: 800; }
+.rail-hint  { -fx-text-fill: #90A4AE; -fx-font-size: 12px; }
+.rail-btn {
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-font-size: 18px;
+    -fx-padding: 16 18;
+    -fx-pref-width: 212;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 8, 0.3, 0, 1);
+    -fx-background-color: #546E7A;
+}
+.rail-btn:hover { -fx-scale-x: 1.04; -fx-scale-y: 1.04; -fx-opacity: .95; }
+.rail-btn.danger { -fx-background-color: linear-gradient(to right,#D84315,#FF7043); }
+.rail-btn.amber  { -fx-background-color: linear-gradient(to right,#F9A825,#FFC107); }
+.rail-btn.info   { -fx-background-color: linear-gradient(to right,#0288D1,#29B6F6); }
+
+/* ===== CENTER ===== */
+.section-title { -fx-font-size: 26px; -fx-font-weight: 900; -fx-text-fill: #BF360C; }
+.section-sub   { -fx-text-fill: #7A7F85; -fx-font-size: 13px; -fx-font-weight: 600; }
+.menu-scroll { -fx-background-color: transparent; }
+.menu-flow   { -fx-background-color: transparent; }
+
+/* ===== PRODUCT CARD (เว็บพิซซ่า) ===== */
+.product-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: #E6ECF1;
+    -fx-padding: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 12, 0.25, 0, 2);
+}
+.product-card:hover { -fx-background-color: #FAFFFB; -fx-scale-x: 1.03; -fx-scale-y: 1.03; }
+.product-card:armed { -fx-scale-x: 1.00; -fx-scale-y: 1.00; }
+
+.product-title { -fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: #1F2D3D; -fx-text-alignment: center; }
+.product-price { -fx-font-size: 16px; -fx-font-weight: 800; -fx-text-fill: #1B5E20; }
+
+/* ===== RIGHT STACK ===== */
+.card { -fx-background-color: rgba(255,255,255,0.98); -fx-background-radius: 14; -fx-padding: 14; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.12), 10, 0.25, 0, 2); }
+.card.soft { -fx-background-color: #FFFDE7; }
+.card-title { -fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #263238; }
+
+.member-name   { -fx-font-size: 14px; -fx-font-weight: 800; -fx-text-fill: #1B5E20; }
+.member-expiry { -fx-font-size: 12px; -fx-text-fill: #607D8B; }
+
+/* ===== TABLE ===== */
+.cart { -fx-background-radius: 12; -fx-border-color: #ECEFF1; -fx-border-radius: 12; }
+.table-view .column-header { -fx-background-color: linear-gradient(to bottom,#FAFAFA,#EEEEEE); -fx-font-weight: 800; }
+.table-view .table-row-cell:selected { -fx-background-color: #FFE0B2; }
+
+/* ===== BUTTONS ===== */
+.btn { -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: 800; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.18), 6, 0.2, 0, 1); }
+.btn.sm { -fx-font-size: 14px; -fx-padding: 8 12; }
+.btn.md { -fx-font-size: 16px; -fx-padding: 10 14; }
+.btn.xl { -fx-font-size: 22px; -fx-padding: 12 22; -fx-background-radius: 14; }
+
+.btn.success { -fx-background-color: #43A047; }
+.btn.info    { -fx-background-color: #039BE5; }
+.btn.danger  { -fx-background-color: #E53935; }
+.btn.outline { -fx-background-color: transparent; -fx-border-color: rgba(0,0,0,0.18); -fx-border-width: 1; -fx-text-fill: #263238; }
+.btn.ghost   { -fx-background-color: rgba(0,0,0,0.06); -fx-text-fill: #263238; }
+.btn.pay     { -fx-background-color: linear-gradient(to right, #2E7D32, #43A047, #66BB6A); }
+.btn:hover   { -fx-scale-x: 1.04; -fx-scale-y: 1.04; }
+
+/* ===== TOGGLE ===== */
+.toggle-pill { -fx-background-radius: 999; -fx-background-color: #E53935; -fx-text-fill: white; -fx-font-weight: 900; -fx-padding: 6 14; -fx-cursor: hand; }
+.toggle-pill:selected { -fx-background-color: #43A047; }
+
+/* ===== SUMMARY ===== */
+.muted  { -fx-text-fill: #7A7F85; }
+.bold   { -fx-font-weight: 800; }
+.total-label { -fx-font-weight: 900; -fx-text-fill: #263238; }
+.total-value { -fx-font-weight: 900; -fx-font-size: 26px; -fx-text-fill: #2E7D32; }
+.accent { -fx-text-fill: #E65100; }
+
+.promo-banner {
+    -fx-background-color: #FFF176;
+    -fx-text-fill: #E65100;
+    -fx-font-weight: 900;
+    -fx-padding: 8 12;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,193,7,0.25), 10, 0.3, 0, 2);
+}
+
+/* ===== INPUT ===== */
+.text-field { -fx-font-size: 16px; -fx-background-radius: 10; -fx-padding: 8 10; }
